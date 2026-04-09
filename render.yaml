@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: kanban-studio
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    disk:
+      name: kanban-data
+      mountPath: /var/data
+    envVars:
+      - key: KANBAN_DB_PATH
+        value: /var/data/kanban.db
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini
+      - key: OPENROUTER_APP_NAME
+        value: Kanban Studio
+      - key: OPENROUTER_SITE_URL
+        sync: false

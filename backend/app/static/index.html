@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kanban Studio Scaffold</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --navy: #032147;
+        --blue: #209dd7;
+        --purple: #753991;
+        --yellow: #ecad0a;
+        --text-muted: #5f6b7a;
+        --border: rgba(3, 33, 71, 0.1);
+        --shadow: 0 18px 48px rgba(3, 33, 71, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        color: var(--navy);
+        background:
+          radial-gradient(circle at top left, rgba(32, 157, 215, 0.18), transparent 32%),
+          radial-gradient(circle at bottom right, rgba(117, 57, 145, 0.14), transparent 28%),
+          var(--bg);
+      }
+
+      main {
+        width: min(900px, calc(100% - 32px));
+        margin: 64px auto;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      h1 {
+        margin: 12px 0 0;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .status {
+        margin-top: 28px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .status-label {
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--purple);
+      }
+
+      code {
+        font-family: "SFMono-Regular", "Consolas", monospace;
+        font-size: 0.95em;
+      }
+
+      .pill {
+        display: inline-flex;
+        margin-top: 20px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(236, 173, 10, 0.16);
+        color: var(--navy);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Project Management MVP</p>
+      <h1>Hello from the FastAPI scaffold</h1>
+      <p>
+        Part 2 is live. This page is static HTML served by the backend, and it
+        makes a real request to <code>/api/health</code> when the page loads.
+      </p>
+      <div class="pill">Next stop: package the actual frontend in Part 3</div>
+      <section class="status" aria-live="polite">
+        <p class="status-label">Health Check</p>
+        <pre id="health-output">Loading /api/health...</pre>
+      </section>
+    </main>
+    <script>
+      const output = document.getElementById("health-output");
+
+      fetch("/api/health")
+        .then(async (response) => {
+          const body = await response.json();
+          output.textContent = JSON.stringify(body, null, 2);
+        })
+        .catch((error) => {
+          output.textContent = `Request failed: ${error.message}`;
+        });
+    </script>
+  </body>
+</html>
